@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Market Insights | Core Avenue</title>
+<meta name="description" content="The latest positive UAE business news from Gulf News, Construction Week and Forbes Middle East, with licence and free-zone figures and upcoming events.">
+<meta name="theme-color" content="#0A1024">
+<meta property="og:title" content="Market Insights | Core Avenue">
+<meta property="og:description" content="The latest positive UAE business news from Gulf News, Construction Week and Forbes Middle East, with licence and free-zone figures and upcoming events.">
+<meta property="og:image" content="assets/img/logo-white.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="i.eb">Market Insights</p>
+      <h1 data-i18n="i.h">What's moving in the UAE market</h1>
+      <p data-i18n="i.p">The top positive stories from Gulf News, Construction Week and Forbes Middle East, plus the numbers and the events ahead.</p>
+      <p class="updated" id="updated" style="margin-top:12px"></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-head"><p class="eyebrow" data-i18n="i.news.eb">Top stories</p><h2 data-i18n="i.news.h">What it means for your business</h2></div>
+        <div class="filters" id="filters" role="group" aria-label="Filter by source"></div>
+      </div>
+      <div class="stories" id="stories"></div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow" data-i18n="i.fig.eb">Key figures</p><h2 data-i18n="i.fig.h">Licences and free zones</h2></div>
+      <div class="figures six" id="figures"></div>
+    </div>
+  </section>
+  <section class="section" id="events">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow" data-i18n="i.ev.eb">Upcoming events</p><h2 data-i18n="i.ev.h">Three events worth attending</h2></div>
+      <div class="events" id="eventList"></div>
+      <p class="updated" style="margin-top:24px" data-i18n="i.note">We compile this page from the sources named and review it before publishing. Figures come from official authorities.</p>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var filter = "all";
+  function filters(){
+    var srcs = ["all","Gulf News","Construction Week","Forbes Middle East"];
+    var AR = {"all":"الكل","Gulf News":"غلف نيوز","Construction Week":"كونستركشن ويك","Forbes Middle East":"فوربس الشرق الأوسط"};
+    document.getElementById("filters").innerHTML = srcs.map(function(s){
+      return '<button type="button" data-f="'+s+'" aria-pressed="'+(s===filter)+'">'+(Site.lang==="ar"?AR[s]:(s==="all"?"All":s))+'</button>';
+    }).join("");
+  }
+  document.getElementById("filters").addEventListener("click", function(e){
+    var b = e.target.closest("[data-f]"); if(!b) return; filter = b.getAttribute("data-f"); filters();
+    Site.render.stories(document.getElementById("stories"), filter);
+  });
+  function draw(){ Site.insights().then(function(){
+    filters();
+    Site.render.updated(document.getElementById("updated"));
+    Site.render.stories(document.getElementById("stories"), filter);
+    Site.render.figures(document.getElementById("figures"));
+    Site.render.events(document.getElementById("eventList"), 3);
+  }); }
+  Site.onLang(draw); draw();
+});
+</script>
+</body>
+</html>

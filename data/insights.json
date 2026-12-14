@@ -1,0 +1,93 @@
+{
+  "updated": "2026-12-14",
+  "status": "draft",
+  "editor_note": "Collected by hand for review. Once approved, a scheduled job refreshes this file. Only positive, business-relevant news from Gulf News, Construction Week and Forbes Middle East. Figures come from official sources (ADRA, RAK DED, ADDED, WAM).",
+  "ticker": [
+    { "en": "New federal law opens the UAE mainland to financial free zone companies", "ar": "قانون اتحادي جديد يفتح البر الرئيسي أمام شركات المناطق الحرة المالية", "source": "Gulf News" },
+    { "en": "Dubai approves record AED 403.5bn budget for 2027–2029", "ar": "دبي تعتمد ميزانية قياسية بقيمة 403.5 مليار درهم للأعوام 2027–2029", "source": "Construction Week" },
+    { "en": "Abu Dhabi new economic licences up 21% in Q1 2026", "ar": "ارتفاع الرخص الاقتصادية الجديدة في أبوظبي 21% في الربع الأول 2026", "source": "ADRA" },
+    { "en": "UAE–Oman rail link passes 60% completion", "ar": "مشروع السكك الحديدية بين الإمارات وعُمان يتجاوز 60% من الإنجاز", "source": "Construction Week" },
+    { "en": "Invest UAE forum returns on 28 January 2027", "ar": "منتدى Invest UAE يعود في 28 يناير 2027", "source": "Gulf News" }
+  ],
+  "stories": [
+    {
+      "source": "Gulf News",
+      "date": "2026-11-29",
+      "topic": { "en": "Company setup", "ar": "تأسيس الشركات" },
+      "title": { "en": "UAE issues financial free zone law to expand mainland access", "ar": "الإمارات تصدر قانون المناطق الحرة المالية لتوسيع الوصول إلى البر الرئيسي" },
+      "why": { "en": "Firms in DIFC and ADGM can serve mainland clients. Expect more licence amendments and branch set-ups.", "ar": "يمكن لشركات مركز دبي المالي وسوق أبوظبي العالمي خدمة عملاء البر الرئيسي. نتوقع مزيداً من تعديلات الرخص وتأسيس الفروع." },
+      "url": "https://gulfnews.com/business/markets/uae-issues-financial-free-zone-law-to-expand-mainland-access-1.500764878"
+    },
+    {
+      "source": "Construction Week",
+      "date": "2026-12",
+      "topic": { "en": "Economy", "ar": "الاقتصاد" },
+      "title": { "en": "Dubai approves record AED 403.5bn budget for 2027–2029", "ar": "دبي تعتمد ميزانية قياسية بقيمة 403.5 مليار درهم للأعوام 2027–2029" },
+      "why": { "en": "Record public spending brings more contractors and suppliers to Dubai, and more work permits.", "ar": "الإنفاق الحكومي القياسي يجذب مزيداً من المقاولين والموردين إلى دبي، ومزيداً من تصاريح العمل." },
+      "url": "https://www.constructionweekonline.com/"
+    },
+    {
+      "source": "Construction Week",
+      "date": "2026-12",
+      "topic": { "en": "Infrastructure", "ar": "البنية التحتية" },
+      "title": { "en": "UAE–Oman rail project crosses 60% completion", "ar": "مشروع السكك الحديدية بين الإمارات وعُمان يتجاوز 60% من الإنجاز" },
+      "why": { "en": "Cross-border freight is getting closer. Trading and logistics firms are weighing UAE bases.", "ar": "الشحن العابر للحدود يقترب. شركات التجارة والخدمات اللوجستية تدرس التأسيس في الإمارات." },
+      "url": "https://www.constructionweekonline.com/"
+    },
+    {
+      "source": "Construction Week",
+      "date": "2026-12",
+      "topic": { "en": "Real estate", "ar": "العقارات" },
+      "title": { "en": "Abu Dhabi housing benefits reach $3.2bn as residential projects expand", "ar": "مزايا الإسكان في أبوظبي تبلغ 3.2 مليار دولار مع توسع المشاريع السكنية" },
+      "why": { "en": "More building work in Abu Dhabi means demand for contractor licences and labour visas.", "ar": "زيادة أعمال البناء في أبوظبي تعني طلباً على رخص المقاولات وتأشيرات العمال." },
+      "url": "https://www.constructionweekonline.com/"
+    },
+    {
+      "source": "Forbes Middle East",
+      "date": "2026-12",
+      "topic": { "en": "Aviation", "ar": "الطيران" },
+      "title": { "en": "Mohammed bin Rashid Aerospace Hub signs aircraft maintenance deal with Arakar Aviation Investment", "ar": "مركز محمد بن راشد للطيران يوقّع اتفاقية لصيانة الطائرات مع أراكار للاستثمار في الطيران" },
+      "why": { "en": "New maintenance facilities at Dubai South will need specialist companies and skilled-worker visas.", "ar": "منشآت الصيانة الجديدة في دبي الجنوب ستحتاج إلى شركات متخصصة وتأشيرات لعمالة ماهرة." },
+      "url": "https://www.forbesmiddleeast.com/news"
+    },
+    {
+      "source": "Forbes Middle East",
+      "date": "2026-12",
+      "topic": { "en": "Real estate", "ar": "العقارات" },
+      "title": { "en": "Emaar set to take over more than 97% of Emaar Development", "ar": "إعمار تستعد للاستحواذ على أكثر من 97% من إعمار للتطوير" },
+      "why": { "en": "Dubai's largest developer is doubling down, a strong signal of confidence in the property market.", "ar": "أكبر مطور في دبي يعزز حصته، في إشارة قوية إلى الثقة بسوق العقارات." },
+      "url": "https://www.forbesmiddleeast.com/news"
+    }
+  ],
+  "figures": [
+    { "value": "+21%", "label": { "en": "New economic licences in Abu Dhabi, Q1 2026 vs Q1 2025", "ar": "الرخص الاقتصادية الجديدة في أبوظبي، الربع الأول 2026 مقارنة بـ 2025" }, "source": "ADRA via WAM", "url": "https://www.wam.ae/en/article/c0uqol3-new-economic-licences-abu-dhabi-increase-21-2026" },
+    { "value": "22,447", "label": { "en": "Active economic licences in Ras Al Khaimah, end of Sept 2026 (+4.1% a year)", "ar": "الرخص الاقتصادية النشطة في رأس الخيمة حتى نهاية سبتمبر 2026 (+4.1% سنوياً)" }, "source": "RAK DED via WAM", "url": "https://www.wam.ae/en/article/17hu2li-rak-ded-records-335-growth-new-economic-licences" },
+    { "value": "3,000+", "label": { "en": "Companies registered in Masdar City Free Zone (+66%)", "ar": "الشركات المسجلة في المنطقة الحرة لمدينة مصدر (+66%)" }, "source": "WAM, 14 Dec 2026", "url": "https://www.wam.ae/en/article/c3qxjxz-masdar-city-free-zone-strengthens-business" },
+    { "value": "1M+", "label": { "en": "Active business licences across the UAE (mid-2025)", "ar": "الرخص التجارية النشطة في الإمارات (منتصف 2025)" }, "source": "Gulf News", "url": "https://gulfnews.com/business/economy/how-uae-free-zone-businesses-can-operate-in-the-mainland-new-laws-explained-1.500401960" },
+    { "value": "+261%", "label": { "en": "Freelance licences in Abu Dhabi, Q1 2026", "ar": "رخص العمل الحر في أبوظبي، الربع الأول 2026" }, "source": "ADRA", "url": "https://www.investwithabudhabi.com/en/news/adra-q1-2026-licences" },
+    { "value": "2,225", "label": { "en": "New licences issued in Al Ain, H1 2026 (+35%)", "ar": "رخص جديدة صدرت في العين، النصف الأول 2026 (+35%)" }, "source": "ADDED via WAM", "url": "https://www.wam.ae/en/article/c2epfg9-ain-issues-2225-new-economic-licences-2026-added" }
+  ],
+  "events": [
+    {
+      "name": { "en": "Invest UAE 2027", "ar": "Invest UAE 2027" },
+      "start": "2027-01-28", "end": "2027-01-28",
+      "place": { "en": "UAE · Gulf News forum", "ar": "الإمارات · منتدى غلف نيوز" },
+      "about": { "en": "Company formation, free zone incentives, corporate tax and VAT, access to finance.", "ar": "تأسيس الشركات، حوافز المناطق الحرة، ضريبة الشركات والقيمة المضافة، والتمويل." },
+      "url": "https://gulfnews.com/uae/invest-uae-returns-in-january-with-a-focus-on-business-growth-1.500774236"
+    },
+    {
+      "name": { "en": "Sharjah Entrepreneurship Festival", "ar": "مهرجان الشارقة لريادة الأعمال" },
+      "start": "2027-01-30", "end": "2027-01-31",
+      "place": { "en": "Sharjah", "ar": "الشارقة" },
+      "about": { "en": "Tenth edition. Founders, investors and startup support programmes.", "ar": "الدورة العاشرة. رواد أعمال ومستثمرون وبرامج دعم الشركات الناشئة." },
+      "url": "https://www.startupblink.com/blog/top-startup-events-in-the-middle-east/"
+    },
+    {
+      "name": { "en": "World Governments Summit 2027", "ar": "القمة العالمية للحكومات 2027" },
+      "start": "2027-02-01", "end": "2027-02-03",
+      "place": { "en": "Madinat Jumeirah, Dubai", "ar": "مدينة جميرا، دبي" },
+      "about": { "en": "Government leaders set the policy direction that shapes visas, licensing and investment.", "ar": "قادة الحكومات يحددون التوجهات التي تؤثر في التأشيرات والترخيص والاستثمار." },
+      "url": "https://atndr.com/guides/business-management-events-in-uae"
+    }
+  ]
+}
