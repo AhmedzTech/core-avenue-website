@@ -69,8 +69,8 @@ var EST = {
       docs:[["Passport copies of all shareholders","نسخ جوازات جميع الشركاء"],["Passport photos","صور شخصية"],["Proposed trade names (3 options)","ثلاثة أسماء تجارية مقترحة"],["Business plan or activity description","خطة العمل أو وصف النشاط"]].concat(v.jur==="ml"?[[["Local service agent details (if required)","بيانات وكيل الخدمات المحلي (إن لزم)"]][0]]:[])};
   }}
 };
-var TABS=[["translation","Translation","الترجمة"],["attestation","Attestation","التصديق"],["pro","PRO & visas","التأشيرات"],["company","Company setup","تأسيس شركة"]];
-var cur="translation", vals={}, last=null;
+var TABS=[["company","Company setup","تأسيس شركة"],["pro","PRO & visas","التأشيرات"],["attestation","Attestation","التصديق"],["translation","Translation","الترجمة"]];
+var cur="company", vals={}, last=null;
 function defaults(id){ var o={}; EST[id].fields.forEach(function(f){ o[f.k]= f.type==="num"? f.def : f.o[0][0]; }); return o; }
 Object.keys(EST).forEach(function(k){ vals[k]=defaults(k); });
 function $(id){ return document.getElementById(id); }
