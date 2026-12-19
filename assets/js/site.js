@@ -1,7 +1,8 @@
 /* Core Avenue — shared header/footer, language switch and Market Insights rendering. */
 (function(){
 "use strict";
-var WA = "971000000000"; // placeholder until Core Avenue confirms the number
+var WA = "971551526776";
+var PHONE = '<a href="tel:+971551526776" dir="ltr">+971 55 152 6776</a>';
 var PAGES = [
   ["index.html","nav.home","Home"],["about.html","nav.about","About us"],["services.html","nav.services","Services"],
   ["insights.html","nav.insights","Market Insights"],["contact.html","nav.contact","Contact"]
@@ -14,7 +15,7 @@ var AR = {
  "svc.pro.d":"تأشيرات العمل والعائلة والإقامة الذهبية والهوية.","svc.co.d":"رخص البر الرئيسي والمناطق الحرة وتجديدها.",
  "more":"اعرف المزيد ←","bar.tag":"موجز السوق","bar.more":"كل الرؤى ←",
  "ft.about":"تأسيس شركات، خدمات حكومية وتأشيرات، تصديق وترجمة قانونية في الإمارات.","ft.pages":"الصفحات","ft.contact":"تواصل",
- "ft.copy":"© 2026 كور أفينيو. رقم الرخصة التجارية للتأكيد.","ft.phone":"الهاتف للتأكيد","ft.email":"البريد للتأكيد","ft.addr":"العنوان للتأكيد، الإمارات",
+ "ft.copy":"© 2026 كور أفينيو. السجل التجاري رقم 2938151.","ft.addr":"مكتب <bdi dir='ltr'>202-018</bdi>، مركز صدف للأعمال، هور العنز شرق، دبي، الإمارات",
  "upd":"آخر تحديث","src":"المصدر","why":"لماذا يهمك:","read":"اقرأ الخبر ←","details":"التفاصيل ←","all":"الكل",
  /* home */
  "hs.h":"تأسيس وتوظيف وتوثيق في الإمارات","hs.p":"فريق واحد خبير لرخصتك وتأشيراتك ومستنداتك، حتى لا يضيع شيء بين المكاتب.","hs.all":"كل الخدمات ←","hs.details":"التفاصيل ←","hs.core":"خدمة أساسية",
@@ -33,7 +34,7 @@ var AR = {
  "a.who.h":"من نحن","a.who.p1":"نحن مكتب خدمات أعمال في الإمارات. نتولى الترجمة القانونية والتصديق والتأشيرات وتأسيس الشركات تحت سقف واحد.",
  "a.who.p2":"عملاؤنا موظفون وعائلات ومستثمرون وشركات. يأتون إلينا بهدف واحد: إنجاز المعاملة بشكل صحيح من المرة الأولى.",
  "a.val.h":"ما نلتزم به","a.v1.h":"الدقة","a.v1.p":"مترجمون محلَّفون ومراجعة كل مستند قبل التقديم.","a.v2.h":"الوضوح","a.v2.p":"سعر ومدة مكتوبان قبل البدء، والرسوم الحكومية في بند منفصل.","a.v3.h":"السرعة","a.v3.p":"استلام وتوصيل، ومتابعة عبر واتساب في كل خطوة.",
- "a.f1":"سنوات الخبرة (للتأكيد)","a.f2":"مستندات منجزة (للتأكيد)","a.f3":"خدمات أساسية","a.f4":"لغتان",
+ "a.f3":"خدمات أساسية","a.f4":"لغتان",
  /* services */
  "s.eb":"الخدمات","s.h":"ما نقدمه","s.p":"اختر الخدمة، واعرف ما تشمله والمدة المعتادة.",
  "s.tr.l":"ترجمات يوقّعها مترجمون محلَّفون لدى وزارة العدل، مقبولة لدى المحاكم والوزارات والمناطق الحرة.",
@@ -48,16 +49,16 @@ var AR = {
  "s.co.l":"من اختيار النشاط حتى استلام الرخصة والتأشيرات.",
  "s.co.1":"رخص البر الرئيسي والمناطق الحرة","s.co.2":"اختيار النشاط والاسم التجاري","s.co.3":"تأشيرات المستثمرين والشركاء","s.co.4":"تجديد الرخص وتعديلها",
  "s.co.f1":"4–10 أيام في المناطق الحرة","s.co.f2":"7–14 يوماً في البر الرئيسي",
- "s.est":"احسب التكلفة","s.est.eb":"حاسبة فورية","s.est.h":"اعرف التكلفة والمدة",
+ "s.est":"المدة والمستندات","s.est.eb":"خطط لطلبك","s.est.h":"اعرف المدة والمستندات المطلوبة",
  /* insights */
  "i.eb":"رؤى السوق","i.h":"ما يحدث في سوق الإمارات","i.p":"أهم الأخبار الإيجابية من غلف نيوز وكونستركشن ويك وفوربس الشرق الأوسط، مع الأرقام والفعاليات القادمة.",
  "i.news.eb":"أهم الأخبار","i.news.h":"ما يعنيه لأعمالك","i.fig.eb":"أرقام رئيسية","i.fig.h":"الرخص والمناطق الحرة","i.ev.eb":"فعاليات قادمة","i.ev.h":"ثلاث فعاليات تستحق الحضور",
  "i.note":"نجمع هذه الصفحة من المصادر المذكورة ونراجعها قبل النشر. الأرقام من جهات رسمية.",
  /* contact */
  "c.eb":"تواصل معنا","c.h":"تحدث مع مستشار","c.p":"نرد على معظم الرسائل خلال ساعة في أوقات العمل.",
- "c.wa":"واتساب والهاتف","c.em":"البريد الإلكتروني","c.of":"المكتب","c.hr":"ساعات العمل","c.hrv":"الاثنين–الجمعة 9:00–18:00 · السبت 9:00–14:00 (للتأكيد)",
- "f.name":"الاسم الكامل","f.phone":"الجوال / واتساب","f.svc":"الخدمة","f.msg":"كيف يمكننا مساعدتك؟","f.send":"أرسل الطلب",
- "f.ok":"معاينة فقط: النموذج غير متصل بعد. في الموقع الفعلي يصل الطلب مباشرة إلى كور أفينيو."
+ "c.wa":"واتساب والهاتف","c.of":"المكتب",
+ "f.name":"الاسم الكامل","f.phone":"الجوال / واتساب","f.email":"البريد الإلكتروني (اختياري)","f.svc":"الخدمة","f.msg":"كيف يمكننا مساعدتك؟","f.send":"أرسل الطلب",
+ "f.ok":"شكراً لك. وصلنا طلبك وسنتواصل معك قريباً."
 };
 var EN = {}, lang = "en", listeners = [];
 try { lang = localStorage.getItem("ca-lang") || "en"; } catch(e){}
@@ -93,8 +94,8 @@ function footer(){
   f.innerHTML = '<div class="wrap"><div class="foot">' +
     '<div><img class="logo" src="assets/img/logo-white.png" alt="Core Avenue" width="114" height="72"><p data-i18n="ft.about">Company setup, PRO & visas, attestation and legal translation in the UAE.</p></div>' +
     '<div><h4 data-i18n="ft.pages">Pages</h4><ul>' + PAGES.map(function(p){ return '<li><a href="'+p[0]+'" data-i18n="'+p[1]+'">'+p[2]+'</a></li>'; }).join("") + '</ul></div>' +
-    '<div><h4 data-i18n="ft.contact">Contact</h4><ul><li data-i18n="ft.phone">Phone to confirm</li><li data-i18n="ft.email">Email to confirm</li><li data-i18n="ft.addr">Address to confirm, UAE</li></ul></div>' +
-    '</div><p class="copy" data-i18n="ft.copy">© 2026 Core Avenue. Trade licence no. to confirm.</p></div>';
+    '<div><h4 data-i18n="ft.contact">Contact</h4><ul><li>' + PHONE + '</li><li data-i18n="ft.addr">Office 202-018, Sadaf Business Center, Hor Al Anz East, Dubai, UAE</li></ul></div>' +
+    '</div><p class="copy" data-i18n="ft.copy">© 2026 Core Avenue. CR no. 2938151.</p></div>';
   var fab = document.createElement("a");
   fab.className = "fab"; fab.href = "https://wa.me/" + WA; fab.target = "_blank"; fab.rel = "noopener"; fab.setAttribute("aria-label","WhatsApp");
   fab.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.1z"/></svg>';

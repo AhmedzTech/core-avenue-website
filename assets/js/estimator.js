@@ -1,4 +1,4 @@
-/* Core Avenue — instant cost & time estimator (Services page). Prices are placeholders until Core Avenue confirms them. */
+/* Core Avenue — timeline, steps and document checklist (Services page). No prices: quotes are given on request. */
 (function(){
 "use strict";
 function t(en, ar){ return Site.lang === "ar" ? ar : en; }
@@ -9,9 +9,8 @@ var EST = {
    {k:"pair",type:"seg",l:["Languages","اللغات"],o:[["aren","Arabic ↔ English","عربي ↔ إنجليزي"],["other","Other language","لغة أخرى"]]},
    {k:"speed",type:"seg",l:["Turnaround","مدة التسليم"],o:[["std","Standard","عادي"],["exp","Express","سريع"],["same","Same day","في نفس اليوم"]]}],
   calc:function(v){
-    var per={cert:120,contract:180,court:220}[v.doc]; var m=v.pair==="other"?1.4:1; var s={std:1,exp:1.5,same:2}[v.speed];
-    var base=per*v.pages*m*s; var d={std:Math.max(1,Math.ceil(v.pages/10))+1,exp:Math.max(1,Math.ceil(v.pages/15)),same:0}[v.speed];
-    return {lo:base,hi:base*1.12,days:d,
+    var d={std:Math.max(1,Math.ceil(v.pages/10))+1,exp:Math.max(1,Math.ceil(v.pages/15)),same:0}[v.speed];
+    return {days:d,
       steps:[[["Document review and quote","مراجعة المستند وعرض السعر"],"0.5"],[["Sworn translation","الترجمة المحلَّفة"],String(Math.max(0.5,d-0.5))],[["Stamp, sign and quality check","الختم والتوقيع والتدقيق"],"0.5"],[["Delivery: digital and original","التسليم رقمياً ونسخة أصلية"],"—"]],
       docs:[["Clear scan or original of each page","نسخة واضحة أو الأصل لكل صفحة"],["Spelling of names as in passport","كتابة الأسماء كما في جواز السفر"],["Where the translation will be submitted","الجهة التي ستقدَّم لها الترجمة"]]};
   }},
@@ -21,16 +20,14 @@ var EST = {
    {k:"count",type:"num",l:["Number of documents","عدد المستندات"],min:1,max:30,def:1},
    {k:"tr",type:"seg",l:["Add Arabic translation?","إضافة ترجمة عربية؟"],o:[["yes","Yes","نعم"],["no","No","لا"]]}],
   calc:function(v){
-    var abroad=v.origin!=="uae"; var per={edu:abroad?950:350,pers:abroad?800:300,com:abroad?1400:550}[v.doc];
-    if(abroad && (v.origin==="uk"||v.origin==="us")) per*=1.35; if(v.origin==="oth") per*=1.2;
-    var base=per*v.count + (v.tr==="yes"?150*v.count:0);
+    var abroad=v.origin!=="uae";
     var steps = abroad ? [
       [["Notarisation in country of issue","التوثيق في بلد الإصدار"],"2–4"],[["Foreign ministry of country of issue","خارجية بلد الإصدار"],"2–5"],
       [["UAE embassy in that country","سفارة الإمارات في ذلك البلد"],"3–6"],[["UAE Ministry of Foreign Affairs","وزارة الخارجية الإماراتية"],"1–2"]]
       : [[["Verification with issuing authority","التحقق لدى الجهة المصدِرة"],"1"],[["UAE Ministry of Foreign Affairs","وزارة الخارجية الإماراتية"],"1–2"]];
     if(v.tr==="yes") steps.push([["Sworn Arabic translation","ترجمة عربية محلَّفة"],"1"]);
     var lo=abroad?8:2, hi=abroad?17:3; if(v.tr==="yes"){lo++;hi++;}
-    return {lo:base,hi:base*1.15,days:lo+"–"+hi,steps:steps,
+    return {days:lo+"–"+hi,steps:steps,
       docs:[["Original document","المستند الأصلي"],["Passport copy of the document holder","نسخة جواز سفر صاحب المستند"]].concat(v.doc==="edu"?[[["Transcript / mark sheet","كشف الدرجات"]][0]]:[]).concat(abroad?[[["Authorisation letter for our agent abroad","تفويض لوكيلنا في الخارج"]][0]]:[])};
   }},
  pro:{ fields:[
@@ -38,8 +35,7 @@ var EST = {
    {k:"persons",type:"num",l:["Number of people","عدد الأشخاص"],min:1,max:20,def:1},
    {k:"inside",type:"seg",l:["Applicant is currently","مقدم الطلب حالياً"],o:[["in","Inside the UAE","داخل الإمارات"],["out","Outside the UAE","خارج الإمارات"]]}],
   calc:function(v){
-    var c={emp:[1200,12,18],fam:[900,7,12],gold:[1800,10,20],eid:[250,3,5],ren:[700,5,8]}[v.svc];
-    var base=c[0]*v.persons*(v.inside==="out"&&v.svc!=="eid"?1.1:1);
+    var c={emp:[12,18],fam:[7,12],gold:[10,20],eid:[3,5],ren:[5,8]}[v.svc];
     var S={
       emp:[[["Work permit and entry permit","تصريح العمل وتصريح الدخول"],"3–5"],[["Status change or entry","تعديل الوضع أو الدخول"],"1–2"],[["Medical fitness test","الفحص الطبي"],"1–2"],[["Emirates ID biometrics","بصمات الهوية الإماراتية"],"1"],[["Residence stamping / e-visa","إصدار الإقامة الإلكترونية"],"2–4"]],
       fam:[[["Sponsor eligibility check","التحقق من أهلية الكفيل"],"1"],[["Entry permit","تصريح الدخول"],"2–3"],[["Medical and Emirates ID","الفحص الطبي والهوية"],"2–3"],[["Residence issuance","إصدار الإقامة"],"2–4"]],
@@ -54,7 +50,7 @@ var EST = {
       eid:[["Current Emirates ID","الهوية الحالية"],["Passport with valid residence","جواز السفر مع إقامة سارية"],["Photo","صورة شخصية"]],
       ren:[["Passport and current visa","جواز السفر والإقامة الحالية"],["Emirates ID","الهوية الإماراتية"],["Health insurance","التأمين الصحي"],["Tenancy contract","عقد الإيجار"]]
     }[v.svc];
-    return {lo:base,hi:base*1.2,days:c[1]+"–"+c[2],steps:S,docs:D,gov:true};
+    return {days:c[0]+"–"+c[1],steps:S,docs:D};
   }},
  company:{ fields:[
    {k:"jur",type:"seg",l:["Jurisdiction","نوع الترخيص"],o:[["fz","Free zone","منطقة حرة"],["ml","Mainland","البر الرئيسي"]]},
@@ -62,10 +58,9 @@ var EST = {
    {k:"visas",type:"num",l:["Visas needed","عدد التأشيرات المطلوبة"],min:0,max:20,def:2},
    {k:"office",type:"seg",l:["Office","المكتب"],o:[["flexi","Flexi desk","مكتب مرن"],["office","Private office","مكتب خاص"]]}],
   calc:function(v){
-    var base=(v.jur==="fz"?2500:3500)+({com:0,pro:-300,ind:1500}[v.act])+v.visas*900+(v.office==="office"?1500:0);
     var S=[[["Activity and trade name approval","اعتماد النشاط والاسم التجاري"],"1–2"],[["Initial approval","الموافقة المبدئية"],"1–3"],[["Office / Ejari","المكتب / إيجاري"],"1–3"],[["Licence issuance","إصدار الرخصة"],"2–5"],[["Establishment card and visas","بطاقة المنشأة والتأشيرات"],v.visas?"5–10":"1–2"]];
     var lo=v.jur==="fz"?4:7, hi=v.jur==="fz"?10:14; if(v.visas){lo+=5;hi+=8;}
-    return {lo:base,hi:base*1.2,days:lo+"–"+hi,steps:S,gov:true,
+    return {days:lo+"–"+hi,steps:S,
       docs:[["Passport copies of all shareholders","نسخ جوازات جميع الشركاء"],["Passport photos","صور شخصية"],["Proposed trade names (3 options)","ثلاثة أسماء تجارية مقترحة"],["Business plan or activity description","خطة العمل أو وصف النشاط"]].concat(v.jur==="ml"?[[["Local service agent details (if required)","بيانات وكيل الخدمات المحلي (إن لزم)"]][0]]:[])};
   }}
 };
@@ -74,7 +69,6 @@ var cur="company", vals={}, last=null;
 function defaults(id){ var o={}; EST[id].fields.forEach(function(f){ o[f.k]= f.type==="num"? f.def : f.o[0][0]; }); return o; }
 Object.keys(EST).forEach(function(k){ vals[k]=defaults(k); });
 function $(id){ return document.getElementById(id); }
-function money(n){ return (Math.round(n/10)*10).toLocaleString("en-US"); }
 function renderTabs(){
   $("tabs").innerHTML = TABS.map(function(x){ return '<button type="button" role="tab" aria-selected="'+(x[0]===cur)+'" data-tab="'+x[0]+'">'+t(x[1],x[2])+'</button>'; }).join("");
 }
@@ -90,23 +84,22 @@ function renderFields(){
   }).join("");
 }
 function summary(){
-  var r=last, lines=[t("Core Avenue estimate","تقدير كور أفينيو")+": "+t(TABS.filter(function(x){return x[0]===cur;})[0][1], TABS.filter(function(x){return x[0]===cur;})[0][2])];
+  var r=last, lines=[t("Quote request","طلب عرض سعر")+": "+t(TABS.filter(function(x){return x[0]===cur;})[0][1], TABS.filter(function(x){return x[0]===cur;})[0][2])];
   EST[cur].fields.forEach(function(f){ var v=vals[cur][f.k], txt=v; if(f.o){ var o=f.o.filter(function(x){return x[0]===v;})[0]; txt=t(o[1],o[2]); } lines.push("- "+t(f.l[0],f.l[1])+": "+txt); });
-  lines.push("AED "+money(r.lo)+" – "+money(r.hi)+" · "+(r.days===0?t("same day","نفس اليوم"):r.days+" "+t("working days","أيام عمل")));
+  lines.push(t("Typical time","المدة المعتادة")+": "+(r.days===0?t("same day","نفس اليوم"):r.days+" "+t("working days","أيام عمل")));
   return lines.join("\n");
 }
 function compute(){
   var r=EST[cur].calc(vals[cur]); last=r;
-  $("price").innerHTML='AED '+money(r.lo)+' – '+money(r.hi)+'<small>'+(r.gov?t("Service fee. Government fees added at cost.","رسوم الخدمة. تضاف الرسوم الحكومية بقيمتها الفعلية."):t("Includes stamps and delivery.","يشمل الأختام والتوصيل."))+'</small>';
   $("days").textContent = r.days===0 ? t("Today","اليوم") : r.days;
   $("daysL").textContent = t("working days","أيام عمل");
   $("nsteps").textContent = r.steps.length; $("stepsL").textContent = t("steps we handle","خطوات نتولاها");
   $("stepsH").textContent = t("The steps","الخطوات"); $("docsH").textContent = t("What to prepare","ما تحتاج إلى تجهيزه");
   $("steps").innerHTML = r.steps.map(function(s){ return '<li><span>'+t(s[0][0],s[0][1])+'</span><span class="t">'+(s[1]==="—"?"":s[1]+" "+t("d","ي"))+'</span></li>'; }).join("");
   $("docs").innerHTML = r.docs.map(function(d){ return '<li>'+t(d[0],d[1])+'</li>'; }).join("");
-  $("waBtn").textContent = t("Send on WhatsApp","أرسل عبر واتساب");
+  $("waBtn").textContent = t("Get a quote on WhatsApp","اطلب عرض سعر عبر واتساب");
   $("waBtn").href = "https://wa.me/"+Site.WA+"?text="+encodeURIComponent(summary());
-  $("fine").textContent = t("Placeholder prices for this draft. Final quote confirmed in writing.","أسعار مؤقتة لهذه المسودة. يُؤكَّد السعر النهائي كتابياً.");
+  $("fine").textContent = t("Typical times. We confirm your price and timeline in writing.","مدد معتادة. نؤكد لك السعر والمدة كتابياً.");
 }
 function render(){ renderTabs(); renderFields(); compute(); }
 document.addEventListener("click", function(e){

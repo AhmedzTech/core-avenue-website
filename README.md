@@ -10,14 +10,9 @@ Bilingual (English / Arabic) website for Core Avenue: legal translation, notary 
 | `data/pulse.json` | Data for the **UAE Business Pulse** board on the homepage. A scheduled sync job will update this file daily from official UAE open-data sources. Until then it holds sample values, marked `"sample": true`. |
 | `assets/img/` | Logo mark for light and dark backgrounds. |
 
-## Status: draft
+## Contact form
 
-Placeholders to replace before launch:
-- Estimator prices and timelines (the `EST` object in `index.html`)
-- WhatsApp number (`WA_NUMBER` in `index.html`), phone, email, address, working hours, trade licence number
-- Years in business, documents processed, client testimonials
-- Contact form handler (it shows a "preview only" note for now)
-- Arabic copy needs a native-speaker proofread
+`contact.html` sends requests through Web3Forms. The access key in the page is public by design; the inbox address is not in the code.
 
 ## Run locally
 
@@ -29,4 +24,4 @@ Then open http://localhost:8000 (add `?lang=ar` for Arabic).
 
 ## Hosting
 
-GitHub Pages from the `main` branch root. Add a `CNAME` file once the domain is chosen.
+GitHub Pages from the `main` branch root. Custom domain: `coreavenue.ae` (see `CNAME`).
